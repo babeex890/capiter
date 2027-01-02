@@ -773,6 +773,7 @@ detail.addEventListener('click', e => {
 });
 
 /* ---------- 세계 11대 기업 ---------- */
+window.BIZ={"fam": {"ryu": {"name": "금룡홀딩스", "han": "金龍", "biz": "지주회사·부동산"}, "kwon": {"name": "웅산리조트", "han": "熊山", "biz": "산악 리조트·골프장"}, "lim": {"name": "응안신용정보", "han": "鷹眼", "biz": "신용조회·채권추심"}, "roo": {"name": "야명레저", "han": "夜明", "biz": "카지노·회원제 클럽"}, "beom": {"name": "호위상사", "han": "虎威", "biz": "총포·도검 유통"}, "to": {"name": "청린화학", "han": "靑鱗", "biz": "농약·방역약품"}, "ong": {"name": "해교 오션파크", "han": "海鮫", "biz": "아쿠아리움·해양 리조트"}, "gyeong": {"name": "갈림의료재단", "han": "蠍林", "biz": "사립 종합병원·요양병원"}, "ye": {"name": "난화면세점", "han": "蘭華", "biz": "면세점·무역상사"}, "eun": {"name": "월랑 법무법인", "han": "月狼", "biz": "대형 로펌"}}, "gu": {"name": "구문신탁", "han": "九門", "biz": "민간 신탁·비밀금고"}, "corp": {"0": {"name": "글레처 크리오 재단", "biz": "사후 냉동보존·크라이오닉스", "boss": "특별사업감독실"}, "3": {"name": "테름 드 라 브륌", "biz": "지열 온천 요양소", "boss": "특수에너지사업감독실"}}};
 const C = [
   ["말리오스 컴퍼니","MALIOS Company","스위스","캐피터 생명공학·의료 분야 세계 1위","이사회→CEO→글로벌 경영위원회→의료기술사업부·능력제어기술사업부·특수약물생체소재사업부·임상응용연구부·캐피터데이터센터·법무규제본부·윤리인권본부·보안실·특별사업감독실","LWOnrlY"],
   ["블랙호크 밀리터리","Blackhawk Military","캐나다","캐피터 대응 군사기술 세계 최대 기업","계열사|그룹 수석부사장(EVP)|노스게이트 시큐리티 (민간 경호·보안)|리도 외상의료센터 (군병원·응급외상)|아크틱 실드 (방호복)|발로르 전술아카데미 (전술 훈련)","RPo8icD"],
@@ -906,6 +907,7 @@ function cshow(i) {
       <div class="chain">${top.map(t => `<span>${t}</span>`).join('<i>→</i>')}</div>
       <div class="pills">${depts.map(t => `<span>${t}</span>`).join('')}</div>
     </div>
+    ${window.BIZ.corp[i] ? `<div class="unit"><h3>계열사</h3><div class="chain"><span>${window.BIZ.corp[i].boss} 관할</span></div><div class="pills"><span>${window.BIZ.corp[i].name} (${window.BIZ.corp[i].biz})</span></div></div>` : ''}
     <div class="pfs">
       <div class="pf-title">경영진</div>
       ${ex.length ? ex.map(x => `
@@ -2241,12 +2243,12 @@ function fshow(i){fc=i; fb.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setA
   if(i===FAM.length){const k=KCU_INFO; fd.style.setProperty('--g','var(--amber)');
     fd.innerHTML=`<div class="dh"><div class="ch">${logoHTML('KCU',k.n,'xl')}<div><div class="cn">${k.n}</div><div class="sub">${k.en}</div></div></div>${nav(i)}</div><span class="tag">${k.kind}</span><div class="fld"><div class="unit full"><h3>기관 성격</h3><p>${k.nature}</p></div><div class="unit"><h3>소재지</h3><p>${k.hq}</p></div><div class="unit"><h3>최고 책임자</h3><p>${k.head}</p></div><div class="unit full"><h3>공식 사이트</h3><p>${siteA('캐종대')}</p></div></div><div class="pfs"><div class="pf-title">주요 인물</div>${k.people.map(n=>card(n,'이사장')).join('')}</div>`; fixLogos(fd); return;}
   if(i===FAM.length+1){const g=GU; fd.style.setProperty('--g',g.c);
-    fd.innerHTML=`<div class="dh"><div class="ch"><span class="logo sq xl"><img src="${g.logo}" alt="${g.n}"></span><div><div class="cn">${g.n}</div><div class="sub">세계 캐피터 경제 4대 축 · ${g.en} Family</div></div></div>${nav(i)}</div><span class="tag">상징 ${g.emb} · 상징색 ${g.sym} · ${g.c}</span><div class="fld"><div class="unit full"><h3>가문 개요</h3><p>${g.desc}</p></div><div class="unit full"><h3>공식 사이트</h3><p>${siteA(SITE_F.gu)}</p></div></div><div class="pfs"><div class="pf-title">주요 인물</div>${g.people.map(([n,r])=>card(n,r)).join('')}</div>`;
+    fd.innerHTML=`<div class="dh"><div class="ch"><span class="logo sq xl"><img src="${g.logo}" alt="${g.n}"></span><div><div class="cn">${g.n}</div><div class="sub">세계 캐피터 경제 4대 축 · ${g.en} Family</div></div></div>${nav(i)}</div><span class="tag">상징 ${g.emb} · 상징색 ${g.sym} · ${g.c}</span><div class="fld"><div class="unit full"><h3>가문 개요</h3><p>${g.desc}</p></div><div class="unit full"><h3>사업체</h3><p>${window.BIZ.gu.name} · ${window.BIZ.gu.biz}</p></div><div class="unit full"><h3>공식 사이트</h3><p>${siteA(SITE_F.gu)}</p></div></div><div class="pfs"><div class="pf-title">주요 인물</div>${g.people.map(([n,r])=>card(n,r)).join('')}</div>`;
     fd.querySelectorAll('.ph img').forEach(im=>{im.onerror=()=>{im.parentNode.textContent=im.alt.charAt(0);};}); return;}
   const f=FAM[i]; fd.style.setProperty('--g',f.c);
   fd.innerHTML=`<div class="dh"><div class="ch"><span class="logo sq xl"><img src="${f.logo}" alt="${f.n}"></span><div><div class="cn">${f.n}</div><div class="sub">서열 ${i+1}위 · ${f.en} Family</div></div></div>${nav(i)}</div>
    <span class="tag">상징색 ${f.sym} · ${f.c}</span>
-   <div class="fld"><div class="unit full"><h3>가문 개요</h3><p>${f.desc}</p></div><div class="unit"><h3>성씨 계보 (본가→방계→말계)</h3><p>${f.line}</p></div><div class="unit"><h3>외형 규칙</h3><p>본가 장발·화려 / 방계 중발·단정 / 말계 단발·수수</p></div><div class="unit full"><h3>공식 사이트</h3><p>${siteA(SITE_F[f.id])}</p></div></div>
+   <div class="fld"><div class="unit full"><h3>가문 개요</h3><p>${f.desc}</p></div><div class="unit"><h3>계보 · 외형</h3><p>${f.line} · 장발→중발→단발</p></div><div class="unit"><h3>주 사업체</h3><p>${window.BIZ.fam[f.id].name} · ${window.BIZ.fam[f.id].biz}</p></div><div class="unit full"><h3>공식 사이트</h3><p>${siteA(SITE_F[f.id])}</p></div></div>
    <div class="pfs"><div class="pf-title">본가</div>${f.bon.map(([n,r])=>card(n,r)).join('')}</div>
    <div class="pfs"><div class="pf-title">방계</div>${f.bang.map(([n,r])=>card(n,r)).join('')}</div>
    <div class="pfs"><div class="pf-title">말계</div>${(f.mal||[]).length?(f.mal||[]).map(([n,r])=>card(n,r)).join(''):'<p style="color:var(--sub);font-size:.85rem">등록 인물 없음</p>'}</div>`;
