@@ -2269,7 +2269,7 @@ function build() {
       b.type = 'button'; b.className = 'fl-chip'; b.textContent = f.chip; b.title = f.name;
       if (P[f.id]) b.insertAdjacentHTML('beforeend', '<i class="d1"></i>');
       if (/[가-힣]{3}/.test(f.chip)) b.classList.add('wide');
-      if (FL_FOUNDERS[f.id] || (P[f.id] || []).some(x => fkOf(x.name))) b.insertAdjacentHTML('beforeend', '<i class="d2"></i>');
+      
       b.onclick = () => { show(i); if (window.matchMedia('(max-width:760px)').matches) detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       btns[i] = b;
       box.appendChild(b);
